@@ -3,6 +3,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Brand colors. Tailwind v4 ignores tailwind.config.cjs, so they must live here. */
+@theme {
+	--color-primary: var(--color-red-500);
+	--color-primary-200: var(--color-red-200);
+	--color-primary-600: var(--color-red-600);
+	--color-primary-foreground: var(--color-white);
+	--color-error: var(--color-red-600);
+}
+
 body {
 	height: 100vh;
 }
@@ -11,11 +20,3 @@ body {
 	overflow: hidden;
 }
 
-@layer utilities {
-	.text-primary-blue {
-		color: #2a85ff;
-	}
-	.bg-primary-blue {
-		background-color: #2a85ff;
-	}
-}

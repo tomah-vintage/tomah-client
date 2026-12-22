@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$lib/stores/auth';
@@ -203,10 +204,10 @@
 									<td class="py-3 text-gray-900">{item.menu_item?.name || 'Бүтээгдэхүүн'}</td>
 									<td class="py-3 text-center text-gray-700">{item.quantity}</td>
 									<td class="py-3 text-right text-gray-700"
-										>{parseFloat(item.unit_price).toLocaleString()}₮</td
+										>{formatPrice(parseFloat(item.unit_price))}</td
 									>
 									<td class="py-3 text-right font-medium text-gray-900"
-										>{(parseFloat(item.unit_price) * item.quantity).toLocaleString()}₮</td
+										>{formatPrice((parseFloat(item.unit_price) * item.quantity))}</td
 									>
 								</tr>
 							{/each}
@@ -219,7 +220,7 @@
 					<div class="space-y-2">
 						<div class="flex justify-between">
 							<span class="text-gray-600">Нийт дүн:</span>
-							<span class="font-medium text-gray-900">{calculateSubtotal().toLocaleString()}₮</span>
+							<span class="font-medium text-gray-900">{formatPrice(calculateSubtotal())}</span>
 						</div>
 						<!-- Add tax or service fee if applicable -->
 						<!-- <div class="flex justify-between">
@@ -229,7 +230,7 @@
 						<div class="flex justify-between border-t pt-2">
 							<span class="text-lg font-bold text-gray-900">НИЙТ ТӨЛБӨР:</span>
 							<span class="text-xl font-bold text-red-600"
-								>{parseFloat(order.total_price).toLocaleString()}₮</span
+								>{formatPrice(parseFloat(order.total_price))}</span
 							>
 						</div>
 					</div>

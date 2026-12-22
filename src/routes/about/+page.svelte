@@ -44,7 +44,7 @@
 			<div class="flex flex-col items-center gap-8 lg:flex-row lg:gap-[180px]">
 				<!-- Left Content -->
 				<div class="flex flex-1 flex-col gap-6">
-					<h1 class="text-3xl leading-tight font-bold text-[#494B57] md:text-4xl lg:text-5xl">
+					<h1 class="text-3xl leading-tight font-bold text-gray-600 md:text-4xl lg:text-5xl">
 						Бидний тухай
 					</h1>
 					<p class="text-base leading-relaxed text-gray-700 md:text-lg lg:text-xl">

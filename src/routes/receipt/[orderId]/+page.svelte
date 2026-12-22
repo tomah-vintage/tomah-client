@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -210,12 +211,12 @@
 										<div>
 											<p class="font-medium text-gray-900">{item.menu_item.name}</p>
 											<p class="text-sm text-gray-500">
-												{item.quantity} × {parseFloat(item.unit_price).toLocaleString()}₮
+												{item.quantity} × {formatPrice(parseFloat(item.unit_price))}
 											</p>
 										</div>
 									</div>
 									<p class="font-semibold text-gray-900">
-										{(parseFloat(item.unit_price) * item.quantity).toLocaleString()}₮
+										{formatPrice((parseFloat(item.unit_price) * item.quantity))}
 									</p>
 								</div>
 							{/each}
@@ -226,7 +227,7 @@
 					<div class="mb-6 space-y-2">
 						<div class="flex justify-between text-gray-600">
 							<span>Нийт дүн</span>
-							<span>{subtotal.toLocaleString()}₮</span>
+							<span>{formatPrice(subtotal)}</span>
 						</div>
 						{#if order.order_type === 'TAKE_OUT'}
 							<div class="flex justify-between text-gray-600">
@@ -236,7 +237,7 @@
 						{/if}
 						<div class="flex justify-between border-t pt-2 text-lg font-bold text-gray-900">
 							<span>Нийт төлсөн дүн</span>
-							<span>{total.toLocaleString()}₮</span>
+							<span>{formatPrice(total)}</span>
 						</div>
 					</div>
 

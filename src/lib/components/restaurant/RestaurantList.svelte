@@ -36,14 +36,14 @@
 				<button
 					on:click={prev}
 					disabled={!canScrollPrev}
-					class="rounded-full border border-[#494b5733] bg-white/60 p-1.5 text-[#222222] hover:bg-[#71717A] hover:text-white disabled:bg-transparent disabled:text-[#C0C0C0]"
+					class="rounded-full border border-gray-600/20 bg-white/60 p-1.5 text-neutral-800 hover:bg-zinc-500 hover:text-white disabled:bg-transparent disabled:text-zinc-300"
 				>
 					<ArrowLeft size={20} />
 				</button>
 				<button
 					on:click={next}
 					disabled={!canScrollNext}
-					class="rounded-full border border-[#494b5733] bg-white/60 p-1.5 text-[#222222] hover:bg-[#71717A] hover:text-white disabled:bg-transparent disabled:text-[#C0C0C0]"
+					class="rounded-full border border-gray-600/20 bg-white/60 p-1.5 text-neutral-800 hover:bg-zinc-500 hover:text-white disabled:bg-transparent disabled:text-zinc-300"
 				>
 					<ArrowRight size={20} />
 				</button>

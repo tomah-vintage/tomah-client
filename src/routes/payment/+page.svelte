@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { cart, clearCart } from '$lib/stores/cart';
 	import { authStore } from '$lib/stores/auth';
 	import {
@@ -380,7 +381,7 @@
 					></div>
 					Төлбөрийн статус шалгаж байна...
 				{:else}
-					Захиалга үүсгэж төлбөр төлөх ({paymentCalculation.finalAmount.toLocaleString()}₮)
+					Захиалга үүсгэж төлбөр төлөх ({formatPrice(paymentCalculation.finalAmount)})
 				{/if}
 			</button>
 

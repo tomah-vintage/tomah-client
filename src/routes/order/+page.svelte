@@ -94,7 +94,7 @@
 						<p>Total</p>
 						<p>${$order.total.toFixed(2)}</p>
 					</div>
-					<button class="btn btn-primary mt-6 w-full bg-[#FF6B35] text-white">Checkout</button>
+					<button class="btn btn-primary mt-6 w-full bg-red-500 text-white">Checkout</button>
 				</div>
 			</div>
 		</div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import {
 		cart,
 		cartTotal,
@@ -109,10 +110,10 @@
 									{/if}
 								</div>
 								<div class="mt-1 flex items-center gap-2">
-									<p class="text-sm text-gray-500">{item.price.toLocaleString()}₮</p>
+									<p class="text-sm text-gray-500">{formatPrice(item.price)}</p>
 									{#if item.is_takeout && item.container_price > 0}
 										<span class="text-xs text-red-600"
-											>+ сав {(item.quantity * item.container_price).toLocaleString()}₮</span
+											>+ сав {formatPrice((item.quantity * item.container_price))}</span
 										>
 									{/if}
 								</div>
@@ -175,7 +176,7 @@
 								</div>
 								{#if item.is_takeout}
 									<span class="text-sm font-medium text-red-600"
-										>+{(item.quantity * item.container_price).toLocaleString()}₮</span
+										>+{formatPrice((item.quantity * item.container_price))}</span
 									>
 								{/if}
 							</div>
@@ -191,17 +192,17 @@
 			<div class="space-y-2">
 				<div class="flex justify-between text-sm">
 					<span>Хоолны дүн:</span>
-					<span>{$cartTotal.toLocaleString()}₮</span>
+					<span>{formatPrice($cartTotal)}</span>
 				</div>
 				{#if containerFees > 0}
 					<div class="flex justify-between text-sm text-red-600">
 						<span>Савны төлбөр:</span>
-						<span>+{containerFees.toLocaleString()}₮</span>
+						<span>+{formatPrice(containerFees)}</span>
 					</div>
 				{/if}
 				<div class="flex justify-between text-lg font-bold">
 					<span>Төлөх дүн:</span>
-					<span>{totalWithFees.toLocaleString()}₮</span>
+					<span>{formatPrice(totalWithFees)}</span>
 				</div>
 			</div>
 			{#if errorMessage}

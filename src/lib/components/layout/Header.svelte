@@ -121,7 +121,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-50 bg-[#EF3F3D] p-2 shadow-[0_2px_2px_0_rgba(0,0,0,0.15)] lg:bg-white lg:p-3"
+	class="sticky top-0 z-50 bg-red-500 p-2 shadow-[0_2px_2px_0_rgba(0,0,0,0.15)] lg:bg-white lg:p-3"
 >
 	<div class="container mx-auto flex max-w-[1200px] items-center justify-between">
 		<!-- Left Side -->

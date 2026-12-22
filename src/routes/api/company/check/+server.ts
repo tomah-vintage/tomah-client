@@ -23,7 +23,11 @@ export const GET: RequestHandler = async ({ url }) => {
 	}
 
 	const posServiceUrl = publicEnv.PUBLIC_EBARIMT_SERVICE_URL || 'http://localhost:3000';
-	const apiKey = env.EBARIMT_API_KEY || 'pos-service-api-key-2024';
+	const apiKey = env.EBARIMT_API_KEY;
+	if (!apiKey) {
+		console.error('EBARIMT_API_KEY is not set');
+		return json({ found: false, error: 'Байгууллага шалгах үйлчилгээ тохируулагдаагүй' }, { status: 503 });
+	}
 
 	try {
 		const res = await fetch(

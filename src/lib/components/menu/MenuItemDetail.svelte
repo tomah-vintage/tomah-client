@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import type { MenuItem } from '$lib/types/menu';
 	import { cart } from '$lib/stores/cart';
 	import { Tag } from 'lucide-svelte';
@@ -173,7 +174,7 @@
 			<!-- Price and Calories -->
 			<div class="flex items-center gap-3">
 				<div class="text-xl font-bold text-red-600">
-					{item.price.toLocaleString()}₮
+					{formatPrice(item.price)}
 				</div>
 				{#if metaData?.calories}
 					<div class="flex items-center gap-1 text-gray-600">
@@ -240,7 +241,7 @@
 						</div>
 						{#if isTakeOut && item.container_price > 0}
 							<span class="text-xs text-gray-500">
-								Савны төлбөр: {item.container_price.toLocaleString()}₮
+								Савны төлбөр: {formatPrice(item.container_price)}
 							</span>
 						{/if}
 					</div>
@@ -284,7 +285,7 @@
 							</button>
 						</div>
 						<div class="text-2xl font-bold text-red-600">
-							{(item.price * quantity).toLocaleString()}₮
+							{formatPrice((item.price * quantity))}
 						</div>
 					{:else}
 						<button

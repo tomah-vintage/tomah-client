@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { Package } from 'lucide-svelte';
 
 	export let isChecked: boolean = false;
@@ -26,6 +27,6 @@
 		<span class="text-sm font-medium text-gray-700">Авч явах</span>
 	</label>
 	{#if isChecked}
-		<span class="text-sm font-medium text-red-600">+{totalFee.toLocaleString()}₮</span>
+		<span class="text-sm font-medium text-red-600">+{formatPrice(totalFee)}</span>
 	{/if}
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { cartTotal, cart, toggleItemTakeout } from '$lib/stores/cart';
 	import type { CartItem } from '$lib/types/cart';
 	import { goto } from '$app/navigation';
@@ -84,10 +85,10 @@
 						{/if}
 					</div>
 					<div class="mt-1 flex items-center gap-2">
-						<p class="font-semibold text-red-500">{item.price.toLocaleString()}₮</p>
+						<p class="font-semibold text-red-500">{formatPrice(item.price)}</p>
 						{#if item.is_takeout && item.container_price > 0}
 							<span class="text-xs text-red-600"
-								>+ сав {(item.quantity * item.container_price).toLocaleString()}₮</span
+								>+ сав {formatPrice((item.quantity * item.container_price))}</span
 							>
 						{/if}
 					</div>
@@ -126,7 +127,7 @@
 					</div>
 					{#if item.is_takeout && item.container_price > 0}
 						<span class="text-sm font-medium text-red-600"
-							>+{(item.quantity * item.container_price).toLocaleString()}₮</span
+							>+{formatPrice((item.quantity * item.container_price))}</span
 						>
 					{/if}
 				</div>
@@ -140,13 +141,13 @@
 	<p class="font-semibold">Төлбөрийн дэлэгрэнгүй</p>
 	<div class="mt-6 flex justify-between text-sm text-slate-700">
 		<span>Хоолны дүн:</span>
-		<span>{$cartTotal.toLocaleString()}₮</span>
+		<span>{formatPrice($cartTotal)}</span>
 	</div>
 
 	{#if containerFees > 0}
 		<div class="mt-2 flex justify-between text-sm text-red-600">
 			<span>Савны төлбөр:</span>
-			<span>+{containerFees.toLocaleString()}₮</span>
+			<span>+{formatPrice(containerFees)}</span>
 		</div>
 	{/if}
 
@@ -158,7 +159,7 @@
 		class="mt-2 flex justify-between border-t border-slate-200 pt-4 font-semibold text-slate-700"
 	>
 		<span>Төлөх дүн:</span>
-		<span>{totalWithFees.toLocaleString()}₮</span>
+		<span>{formatPrice(totalWithFees)}</span>
 	</div>
 
 	{#if orderError}

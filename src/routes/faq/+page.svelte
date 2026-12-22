@@ -87,12 +87,12 @@
 			class="flex w-full flex-col items-start justify-center gap-4 lg:h-[200px] lg:w-[550px] lg:gap-6"
 		>
 			<h1
-				class="font-roboto w-full text-2xl leading-[110%] font-semibold text-[#494B57] lg:text-[32px] lg:leading-[100%]"
+				class="font-roboto w-full text-2xl leading-[110%] font-semibold text-gray-600 lg:text-[32px] lg:leading-[100%]"
 			>
 				Танай өдөр тутмын ачааллыг хөнгөвчлөх хамтын шийдэл
 			</h1>
 			<p
-				class="font-inter w-full text-base leading-[140%] font-medium text-[#494B57] lg:text-[20px]"
+				class="font-inter w-full text-base leading-[140%] font-medium text-gray-600 lg:text-[20px]"
 			>
 				Орчин үеийн хэрэглэгчид хүлээлтгүй, хурдан, аюулгүй үйлчилгээг илүүд үздэг болсон энэ үед,
 				танай байгууллагад QPick-ийн дэвшилтэт шийдлийг санал болгож байна.

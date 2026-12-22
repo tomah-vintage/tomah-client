@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	export let cartTotal: number;
 	export let discount: number;
 	export let packagingFee: number;
@@ -10,23 +11,23 @@
 
 	<div class="flex justify-between text-sm">
 		<span>Нийт дүн:</span>
-		<span>{cartTotal.toLocaleString()}₮</span>
+		<span>{formatPrice(cartTotal)}</span>
 	</div>
 
 	<div class="flex justify-between text-sm">
 		<span>Хямдрал:</span>
-		<span>-{discount.toLocaleString()}₮</span>
+		<span>-{formatPrice(discount)}</span>
 	</div>
 
 	{#if packagingFee > 0}
 		<div class="flex justify-between text-sm">
 			<span>Савны төлбөр:</span>
-			<span>{packagingFee.toLocaleString()}₮</span>
+			<span>{formatPrice(packagingFee)}</span>
 		</div>
 	{/if}
 
 	<div class="mt-2 flex justify-between text-lg font-bold">
 		<span>Төлөх дүн:</span>
-		<span>{finalAmount.toLocaleString()}₮</span>
+		<span>{formatPrice(finalAmount)}</span>
 	</div>
 </div>

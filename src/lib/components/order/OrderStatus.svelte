@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { onMount, onDestroy } from 'svelte';
 	import {
 		getOrderStatus,
@@ -261,10 +262,10 @@
 										<td class="py-2 text-gray-900">{item.menu_item?.name || 'Бүтээгдэхүүн'}</td>
 										<td class="py-2 text-center text-gray-700">{item.quantity}</td>
 										<td class="py-2 text-right text-gray-700"
-											>{parseFloat(item.unit_price).toLocaleString()}₮</td
+											>{formatPrice(parseFloat(item.unit_price))}</td
 										>
 										<td class="py-2 text-right font-medium text-gray-900"
-											>{(parseFloat(item.unit_price) * item.quantity).toLocaleString()}₮</td
+											>{formatPrice((parseFloat(item.unit_price) * item.quantity))}</td
 										>
 									</tr>
 								{/each}
@@ -278,7 +279,7 @@
 					<div class="flex items-center justify-between">
 						<span class="text-lg font-bold">НИЙТ ТӨЛБӨР:</span>
 						<span class="text-xl font-bold text-red-600"
-							>{parseFloat(order.total_price).toLocaleString()}₮</span
+							>{formatPrice(parseFloat(order.total_price))}</span
 						>
 					</div>
 				</div>
@@ -309,7 +310,7 @@
 									>{item.quantity}x {item.menu_item?.name || 'Бүтээгдэхүүн'}</span
 								>
 								<span class="font-medium"
-									>{(parseFloat(item.unit_price) * item.quantity).toLocaleString()}₮</span
+									>{formatPrice((parseFloat(item.unit_price) * item.quantity))}</span
 								>
 							</div>
 						{/each}
@@ -321,7 +322,7 @@
 					<div class="flex items-center justify-between">
 						<span class="font-medium">Нийт дүн:</span>
 						<span class="text-lg font-semibold text-red-600"
-							>{parseFloat(order.total_price).toLocaleString()}₮</span
+							>{formatPrice(parseFloat(order.total_price))}</span
 						>
 					</div>
 				</div>

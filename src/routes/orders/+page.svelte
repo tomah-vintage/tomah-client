@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$lib/stores/auth';
@@ -298,7 +299,7 @@
 
 									<div class="ml-4 text-right">
 										<p class="text-lg font-semibold">
-											{parseFloat(order.total_price).toLocaleString()}₮
+											{formatPrice(parseFloat(order.total_price))}
 										</p>
 									</div>
 								</div>

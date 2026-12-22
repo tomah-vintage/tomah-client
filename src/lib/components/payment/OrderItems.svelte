@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatPrice } from '$lib/utils/format';
 	import type { CartItem } from '$lib/types/cart';
 	import { Package } from 'lucide-svelte';
 
@@ -24,7 +25,7 @@
 							</span>
 						{/if}
 					</div>
-					<span>{(item.price * item.quantity).toLocaleString()}₮</span>
+					<span>{formatPrice((item.price * item.quantity))}</span>
 				</div>
 			{/each}
 		</div>
